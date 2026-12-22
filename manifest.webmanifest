@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "就学支援ナビ",
+  "short_name": "就学支援ナビ",
+  "description": "就学前の予定、ToDo、育ちの足あと、就学支援シートの入力・提出（試用版）",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f3",
+  "theme_color": "#266951",
+  "icons": [
+    {"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}
