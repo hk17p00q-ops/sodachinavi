@@ -1,6 +1,6 @@
 // SodachiNavi Phase02d PWA wrapper. Only public static assets; no child data.
 // Each new release increments VERSION. Cache prefix is scoped to this Pages repo.
-const VERSION = '20261222-phase02d-pwa1';
+const VERSION = '20261222-phase02d-pwa2';
 const SCOPE = self.registration.scope;
 const PREFIX = 'sodachinavi-static:' + SCOPE + ':';
 const CACHE = PREFIX + VERSION;
