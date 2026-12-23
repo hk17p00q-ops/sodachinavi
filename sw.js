@@ -1,12 +1,12 @@
 // SodachiNavi Phase02d PWA wrapper. Only public static assets; no child data.
 // Each new release increments VERSION. Cache prefix is scoped to this Pages repo.
-const VERSION = '20261222-phase02d-pwa2';
+const VERSION = '20261223-phase04b-pwa14';
 const SCOPE = self.registration.scope;
 const PREFIX = 'sodachinavi-static:' + SCOPE + ':';
 const CACHE = PREFIX + VERSION;
 const INDEX = new URL('index.html', SCOPE).href;
 const ROOT = new URL('./', SCOPE).href;
-const ASSETS = ['index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','QR-LICENSE.txt']
+const ASSETS = ['index.html','navi-data.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','QR-LICENSE.txt']
   .map(file => new URL(file, SCOPE).href);
 const STATIC = new Set(ASSETS);
 self.addEventListener('install', event => {
@@ -36,16 +36,6 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const key = isEntry ? INDEX : url.href;
-    try {
-      const response = await fetch(request, {cache:'no-store'});
-      if (response.ok && response.type !== 'opaque' && (response.url === key || (isEntry && response.url === ROOT))) {
-        // A cache-write failure (e.g. browser quota) must not hide a live response.
-        try { await cache.put(key, response.clone()); } catch (_) {}
-      }
-      if (response.ok) return response;
-      return (await cache.match(key)) || response;
-    } catch (_) {
-      return (await cache.match(key)) || new Response('オフラインです。最初の起動時は通信環境が必要です。', {status:503,headers:{'Content-Type':'text/plain; charset=UTF-8'}});
-    }
+    return (await cache.match(key)) || new Response('公開データが不足しています。通信環境でアプリを更新してください。', {status:503,headers:{'Content-Type':'text/plain; charset=UTF-8'}});
   })());
 });
